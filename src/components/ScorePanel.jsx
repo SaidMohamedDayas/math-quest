@@ -1,34 +1,35 @@
 function ScorePanel({
-  status,
   modeLabel,
   score,
-  lives,
   level,
-  questionNumber,
+  lives,
+  bestScore,
   globalTimeLeft,
   questionTimeLeft,
 }) {
   const stats = [
     { label: 'Mode', value: modeLabel },
     { label: 'Score', value: score },
-    { label: 'Vies', value: lives },
     { label: 'Niveau', value: level },
-    { label: 'Question', value: status === 'idle' ? '--' : questionNumber },
-    {
-      label: globalTimeLeft !== null ? 'Temps total' : 'Chrono question',
-      value:
-        globalTimeLeft !== null
-          ? `${globalTimeLeft}s`
-          : questionTimeLeft !== null
-            ? `${questionTimeLeft}s`
-            : '--',
-    },
+    { label: 'Vies', value: lives },
+    { label: 'Meilleur score', value: bestScore },
   ]
+
+  if (globalTimeLeft !== null) {
+    stats.push({ label: 'Timer global', value: `${globalTimeLeft}s` })
+  }
+
+  if (questionTimeLeft !== null) {
+    stats.push({ label: 'Timer question', value: `${questionTimeLeft}s` })
+  }
 
   return (
     <section className="score-panel" aria-label="Etat de la partie">
-      {stats.map((stat) => (
-        <article key={stat.label} className="panel score-panel__item">
+      {stats.map((stat, index) => (
+        <article
+          key={stat.label}
+          className={`panel score-panel__item${index === 1 ? ' score-panel__item--accent' : ''}`}
+        >
           <p className="score-panel__label">{stat.label}</p>
           <p className="score-panel__value">{stat.value}</p>
         </article>

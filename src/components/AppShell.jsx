@@ -1,8 +1,10 @@
+import { useState } from 'react'
 import { motion } from 'motion/react'
 import AnimatedBackground from './AnimatedBackground.jsx'
 import GameBoard from './GameBoard.jsx'
 import ModeSelector from './ModeSelector.jsx'
 import ScorePanel from './ScorePanel.jsx'
+import SoundToggle from './SoundToggle.jsx'
 import useGameEngine from '../hooks/useGameEngine.js'
 
 const MotionHeader = motion.header
@@ -10,6 +12,7 @@ const MotionHeader = motion.header
 function AppShell() {
   const {
     currentMode,
+    bestScore,
     endReason,
     feedback,
     globalTimeLeft,
@@ -30,6 +33,11 @@ function AppShell() {
     leaveGame,
     restartGame,
   } = useGameEngine()
+  const [isSoundEnabled, setIsSoundEnabled] = useState(true)
+
+  function handleToggleSound() {
+    setIsSoundEnabled((currentValue) => !currentValue)
+  }
 
   return (
     <main className="app-shell">
@@ -54,6 +62,10 @@ function AppShell() {
 
           <div className="app-shell__actions">
             <span className="chip chip--accent">{currentMode.label}</span>
+            <SoundToggle
+              isEnabled={isSoundEnabled}
+              onToggle={handleToggleSound}
+            />
             {!isIdle ? (
               <button
                 type="button"
@@ -73,12 +85,11 @@ function AppShell() {
         />
 
         <ScorePanel
-          status={status}
           modeLabel={currentMode.label}
           score={score}
           lives={lives}
           level={level}
-          questionNumber={questionNumber}
+          bestScore={bestScore}
           globalTimeLeft={globalTimeLeft}
           questionTimeLeft={questionTimeLeft}
         />

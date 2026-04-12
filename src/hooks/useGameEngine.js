@@ -23,7 +23,7 @@ function getInitialQuestionTime(mode) {
   return isSurvivalMode(mode) ? mode.perQuestionTimer : null
 }
 
-function createIdleState(modeKey = fallbackModeId) {
+function createIdleState(modeKey = fallbackModeId, bestScores = {}) {
   const mode = getModeById(gameModes, modeKey)
 
   return {
@@ -39,14 +39,15 @@ function createIdleState(modeKey = fallbackModeId) {
     globalTimeLeft: getInitialGlobalTime(mode),
     questionTimeLeft: getInitialQuestionTime(mode),
     endReason: null,
+    bestScores,
   }
 }
 
-function createPlayingState(modeKey = fallbackModeId) {
+function createPlayingState(modeKey = fallbackModeId, bestScores = {}) {
   const mode = getModeById(gameModes, modeKey)
 
   return {
-    ...createIdleState(mode.id),
+    ...createIdleState(mode.id, bestScores),
     status: 'playing',
     question: buildQuestion(mode.id, 0),
     questionNumber: 1,
@@ -86,16 +87,25 @@ function resolveAnsweredState(state, { value = null, timedOut = false }) {
   const isCorrect = !timedOut && value === state.question.answer
   const nextLives = isCorrect ? state.lives : Math.max(0, state.lives - 1)
   const nextScore = isCorrect ? state.score + SCORE_PER_CORRECT : state.score
+  const currentBestScore = state.bestScores[state.modeId] ?? 0
   const feedback = buildFeedback({
     isCorrect,
     timedOut,
     answer: state.question.answer,
   })
+  const nextBestScores =
+    nextScore > currentBestScore
+      ? {
+          ...state.bestScores,
+          [state.modeId]: nextScore,
+        }
+      : state.bestScores
 
   const nextState = {
     ...state,
     score: nextScore,
     lives: nextLives,
+    bestScores: nextBestScores,
     selectedAnswer: value,
     feedback,
     isAnswerLocked: true,
@@ -197,11 +207,11 @@ function tickQuestionTimerState(state) {
 
 function gameEngineReducer(state, action) {
   if (action.type === 'START_GAME') {
-    return createPlayingState(action.modeKey ?? state.modeId)
+    return createPlayingState(action.modeKey ?? state.modeId, state.bestScores)
   }
 
   if (action.type === 'LEAVE_GAME') {
-    return createIdleState(state.modeId)
+    return createIdleState(state.modeId, state.bestScores)
   }
 
   if (action.type === 'HANDLE_ANSWER') {
@@ -303,6 +313,7 @@ function useGameEngine() {
     isGameOver,
     score: state.score,
     lives: state.lives,
+    bestScore: state.bestScores[state.modeId] ?? 0,
     question: state.question,
     questionNumber: state.questionNumber,
     selectedAnswer: state.selectedAnswer,
