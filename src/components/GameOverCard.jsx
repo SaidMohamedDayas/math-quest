@@ -1,12 +1,18 @@
-function GameOverCard({ mode, score, highScore, onRestart }) {
+function GameOverCard({ mode, score, level, endReason, onRestart, onLeave }) {
+  const title =
+    endReason === 'global-time' ? 'Le chrono a gagne' : 'Tu n as plus de vies'
+  const description =
+    endReason === 'global-time'
+      ? 'Le temps global du mode timed est arrive a zero.'
+      : 'Toutes les vies ont ete consommees sur cette session.'
+
   return (
     <article className="panel game-over-card">
       <div>
         <p className="question-card__eyebrow">Session terminee</p>
-        <h2 className="game-over-card__title">Le squelette du flow est en place</h2>
+        <h2 className="game-over-card__title">{title}</h2>
         <p className="game-over-card__description">
-          Le mode <strong>{mode.label}</strong> a atteint sa fin de partie
-          minimale. La logique complete viendra dans les prochaines taches.
+          Le mode <strong>{mode.label}</strong> est termine. {description}
         </p>
       </div>
 
@@ -16,14 +22,23 @@ function GameOverCard({ mode, score, highScore, onRestart }) {
           <strong>{score}</strong>
         </div>
         <div className="game-over-card__stat">
-          <span>Meilleur score</span>
-          <strong>{highScore}</strong>
+          <span>Niveau atteint</span>
+          <strong>{level}</strong>
         </div>
       </div>
 
-      <button type="button" className="action-button" onClick={onRestart}>
-        Relancer une partie
-      </button>
+      <div className="game-over-card__actions">
+        <button type="button" className="action-button" onClick={onRestart}>
+          Relancer une partie
+        </button>
+        <button
+          type="button"
+          className="action-button action-button--ghost"
+          onClick={onLeave}
+        >
+          Retour aux modes
+        </button>
+      </div>
     </article>
   )
 }

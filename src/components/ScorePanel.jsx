@@ -1,15 +1,28 @@
 function ScorePanel({
+  status,
   modeLabel,
   score,
-  highScore,
-  currentRound,
-  totalRounds,
+  lives,
+  level,
+  questionNumber,
+  globalTimeLeft,
+  questionTimeLeft,
 }) {
   const stats = [
     { label: 'Mode', value: modeLabel },
     { label: 'Score', value: score },
-    { label: 'Record', value: highScore },
-    { label: 'Progression', value: `${currentRound}/${totalRounds}` },
+    { label: 'Vies', value: lives },
+    { label: 'Niveau', value: level },
+    { label: 'Question', value: status === 'idle' ? '--' : questionNumber },
+    {
+      label: globalTimeLeft !== null ? 'Temps total' : 'Chrono question',
+      value:
+        globalTimeLeft !== null
+          ? `${globalTimeLeft}s`
+          : questionTimeLeft !== null
+            ? `${questionTimeLeft}s`
+            : '--',
+    },
   ]
 
   return (

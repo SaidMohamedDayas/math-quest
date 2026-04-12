@@ -3,31 +3,33 @@ import AnimatedBackground from './AnimatedBackground.jsx'
 import GameBoard from './GameBoard.jsx'
 import ModeSelector from './ModeSelector.jsx'
 import ScorePanel from './ScorePanel.jsx'
-import SoundToggle from './SoundToggle.jsx'
 import useGameEngine from '../hooks/useGameEngine.js'
-import useHighScore from '../hooks/useHighScore.js'
-import useSound from '../hooks/useSound.js'
 
 const MotionHeader = motion.header
 
 function AppShell() {
   const {
     currentMode,
-    isGameOver,
-    modeId,
+    endReason,
+    feedback,
+    globalTimeLeft,
+    handleAnswer,
+    isAnswerLocked,
+    isIdle,
+    level,
+    lives,
     modes,
     question,
-    questionIndex,
+    questionNumber,
+    questionTimeLeft,
     score,
-    totalQuestions,
-    selectMode,
-    advanceRound,
+    selectedAnswer,
+    startGame,
+    status,
+    modeId,
+    leaveGame,
     restartGame,
   } = useGameEngine()
-  const { highScore } = useHighScore(modeId, score)
-  const { isSoundEnabled, toggleSound } = useSound()
-
-  const progressValue = isGameOver ? totalQuestions : questionIndex + 1
 
   return (
     <main className="app-shell">
@@ -44,41 +46,59 @@ function AppShell() {
             <p className="eyebrow">Math Quest</p>
             <h1>Math puzzle game scaffold</h1>
             <p className="app-shell__lede">
-              Base modulaire React + Motion avec un rendu propre, responsive et
-              volontairement minimal.
+              {isIdle
+                ? 'Choisis un mode pour demarrer une partie. Toute la logique de jeu est centralisee dans le hook.'
+                : `Mode ${currentMode.label} en cours. Les timers, vies, feedbacks et transitions sont geres par le moteur.`}
             </p>
           </div>
 
-          <SoundToggle
-            isEnabled={isSoundEnabled}
-            onToggle={toggleSound}
-          />
+          <div className="app-shell__actions">
+            <span className="chip chip--accent">{currentMode.label}</span>
+            {!isIdle ? (
+              <button
+                type="button"
+                className="action-button action-button--ghost"
+                onClick={leaveGame}
+              >
+                Quitter
+              </button>
+            ) : null}
+          </div>
         </MotionHeader>
 
         <ModeSelector
           modes={modes}
           selectedModeId={modeId}
-          onSelect={selectMode}
+          onSelect={startGame}
         />
 
         <ScorePanel
+          status={status}
           modeLabel={currentMode.label}
           score={score}
-          highScore={highScore}
-          currentRound={progressValue}
-          totalRounds={totalQuestions}
+          lives={lives}
+          level={level}
+          questionNumber={questionNumber}
+          globalTimeLeft={globalTimeLeft}
+          questionTimeLeft={questionTimeLeft}
         />
 
         <GameBoard
-          isGameOver={isGameOver}
+          status={status}
           mode={currentMode}
           question={question}
           score={score}
-          highScore={highScore}
-          currentRound={progressValue}
-          totalRounds={totalQuestions}
-          onAdvance={advanceRound}
+          lives={lives}
+          level={level}
+          questionNumber={questionNumber}
+          selectedAnswer={selectedAnswer}
+          feedback={feedback}
+          isAnswerLocked={isAnswerLocked}
+          questionTimeLeft={questionTimeLeft}
+          endReason={endReason}
+          onAnswer={handleAnswer}
           onRestart={restartGame}
+          onLeave={leaveGame}
         />
       </div>
     </main>

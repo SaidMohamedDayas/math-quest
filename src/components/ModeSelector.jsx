@@ -18,8 +18,16 @@ function ModeSelector({ modes, selectedModeId, onSelect }) {
               aria-pressed={isActive}
               onClick={() => onSelect(mode.id)}
             >
+              <span className="mode-selector__icon">{mode.icon}</span>
               <span className="mode-selector__label">{mode.label}</span>
               <span className="mode-selector__description">{mode.description}</span>
+              <span className="mode-selector__meta">
+                {mode.initialLives} vies
+                {mode.totalTime ? ` • ${mode.totalTime}s total` : ''}
+                {!mode.totalTime && mode.perQuestionTimer
+                  ? ` • ${mode.perQuestionTimer}s/question`
+                  : ''}
+              </span>
             </button>
           )
         })}

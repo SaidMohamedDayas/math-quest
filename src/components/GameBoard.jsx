@@ -5,17 +5,24 @@ import QuestionCard from './QuestionCard.jsx'
 const MotionDiv = motion.div
 
 function GameBoard({
-  isGameOver,
+  endReason,
+  feedback,
+  isAnswerLocked,
+  lives,
+  level,
   mode,
+  onAnswer,
+  onLeave,
   question,
+  questionNumber,
+  questionTimeLeft,
   score,
-  highScore,
-  currentRound,
-  totalRounds,
-  onAdvance,
+  selectedAnswer,
+  status,
   onRestart,
 }) {
-  const activeKey = isGameOver ? 'game-over' : question.id
+  const activeKey =
+    status === 'playing' && question ? question.id : status
 
   return (
     <section className="game-board" aria-label="Plateau de jeu">
@@ -27,21 +34,47 @@ function GameBoard({
           exit={{ opacity: 0, y: -14, scale: 0.98 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
         >
-          {isGameOver ? (
+          {status === 'game-over' ? (
             <GameOverCard
               mode={mode}
               score={score}
-              highScore={highScore}
+              level={level}
+              endReason={endReason}
               onRestart={onRestart}
+              onLeave={onLeave}
             />
-          ) : (
+          ) : status === 'playing' && question ? (
             <QuestionCard
               mode={mode}
               question={question}
-              currentRound={currentRound}
-              totalRounds={totalRounds}
-              onAdvance={onAdvance}
+              questionNumber={questionNumber}
+              level={level}
+              feedback={feedback}
+              selectedAnswer={selectedAnswer}
+              isAnswerLocked={isAnswerLocked}
+              questionTimeLeft={questionTimeLeft}
+              onAnswer={onAnswer}
             />
+          ) : (
+            <article className="panel game-board__empty">
+              <p className="question-card__eyebrow">Ready</p>
+              <h2 className="game-over-card__title">Selectionne un mode pour jouer</h2>
+              <p className="game-over-card__description">
+                Clique sur un mode ci-dessus pour lancer une partie. Le score,
+                les vies, le niveau et les timers seront ensuite geres
+                automatiquement.
+              </p>
+              <div className="game-over-card__stats">
+                <div className="game-over-card__stat">
+                  <span>Mode preselectionne</span>
+                  <strong>{mode.label}</strong>
+                </div>
+                <div className="game-over-card__stat">
+                  <span>Vies de depart</span>
+                  <strong>{lives}</strong>
+                </div>
+              </div>
+            </article>
           )}
         </MotionDiv>
       </AnimatePresence>
