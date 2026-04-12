@@ -2,14 +2,6 @@ export function getModeById(modes, modeId) {
   return modes.find((mode) => mode.id === modeId) ?? modes[0]
 }
 
-export function getQuestionCountForMode(mode) {
-  if (!mode?.totalTime || !mode?.perQuestionTimer) {
-    return 6
-  }
-
-  return Math.max(5, Math.floor(mode.totalTime / mode.perQuestionTimer))
-}
-
 export function buildHighScoreKey(modeId) {
   return `math-quest:high-score:${modeId ?? 'default'}`
 }

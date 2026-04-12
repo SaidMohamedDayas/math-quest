@@ -8,9 +8,9 @@ function SoundToggle({ isEnabled, onToggle }) {
       onClick={onToggle}
     >
       <span className="sound-toggle__copy">
-        <span className="sound-toggle__label">Sound</span>
+        <span className="sound-toggle__label">Son</span>
         <span className="sound-toggle__hint">
-          {isEnabled ? 'On' : 'Off'}
+          {isEnabled ? 'Actif' : 'Coupe'}
         </span>
       </span>
       <span className="sound-toggle__track" aria-hidden="true">

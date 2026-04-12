@@ -80,7 +80,7 @@ function buildModeTags(mode) {
   return [
     `${mode.initialLives} vies`,
     buildTimingLabel(mode),
-    mode.kidMode ? 'Kid friendly' : 'Tous niveaux',
+    mode.kidMode ? 'Jeune public' : 'Tous niveaux',
   ]
 }
 

@@ -48,5 +48,3 @@ export const gameModes = [
 export const gameModesById = Object.fromEntries(
   gameModes.map((mode) => [mode.id, mode]),
 )
-
-export default gameModes

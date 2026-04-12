@@ -28,11 +28,11 @@ function AppShell() {
     questionTimeLeft,
     score,
     selectedAnswer,
-    startGame: beginGame,
+    startGame,
     status,
     modeId,
     leaveGame,
-    restartGame: restartCurrentGame,
+    restartGame,
   } = useGameEngine()
   const { highScore, isNewHighScore } = useHighScore({
     modeId,
@@ -82,7 +82,7 @@ function AppShell() {
 
   function handleStartGame(modeKey) {
     void unlockAudio()
-    beginGame(modeKey)
+    startGame(modeKey)
   }
 
   function handleAnswerSelection(value) {
@@ -92,7 +92,7 @@ function AppShell() {
 
   function handleRestartGame() {
     void unlockAudio()
-    restartCurrentGame()
+    restartGame()
   }
 
   return (

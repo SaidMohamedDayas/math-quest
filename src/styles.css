@@ -1,6 +1,5 @@
 :root {
   --bg: #07111f;
-  --bg-elevated: rgba(9, 18, 32, 0.9);
   --bg-panel: rgba(10, 20, 36, 0.72);
   --border: rgba(133, 173, 255, 0.18);
   --border-strong: rgba(255, 184, 77, 0.34);
@@ -156,7 +155,6 @@ h2 {
 
 .app-shell__lede,
 .mode-selector__description,
-.question-card__hint,
 .game-over-card__description {
   color: var(--muted);
   line-height: 1.6;
