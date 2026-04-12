@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useRef } from 'react'
 import { motion } from 'motion/react'
 import AnimatedBackground from './AnimatedBackground.jsx'
 import GameBoard from './GameBoard.jsx'
@@ -7,6 +7,7 @@ import ScorePanel from './ScorePanel.jsx'
 import SoundToggle from './SoundToggle.jsx'
 import useGameEngine from '../hooks/useGameEngine.js'
 import useHighScore from '../hooks/useHighScore.js'
+import useSound from '../hooks/useSound.js'
 
 const MotionHeader = motion.header
 
@@ -27,21 +28,71 @@ function AppShell() {
     questionTimeLeft,
     score,
     selectedAnswer,
-    startGame,
+    startGame: beginGame,
     status,
     modeId,
     leaveGame,
-    restartGame,
+    restartGame: restartCurrentGame,
   } = useGameEngine()
   const { highScore } = useHighScore({
     modeId,
     score,
     isGameOver: status === 'game-over',
   })
-  const [isSoundEnabled, setIsSoundEnabled] = useState(true)
+  const { isSoundEnabled, toggleSound, unlockAudio, playSound } = useSound()
+  const previousStatusRef = useRef(status)
+  const previousFeedbackKeyRef = useRef(null)
 
-  function handleToggleSound() {
-    setIsSoundEnabled((currentValue) => !currentValue)
+  const emitSound = useEffectEvent((soundKey) => {
+    void playSound(soundKey)
+  })
+
+  useEffect(() => {
+    const previousStatus = previousStatusRef.current
+
+    if (status === 'playing' && previousStatus !== 'playing') {
+      emitSound('start')
+    }
+
+    if (status === 'game-over' && previousStatus !== 'game-over') {
+      emitSound('gameOver')
+    }
+
+    previousStatusRef.current = status
+  }, [status])
+
+  useEffect(() => {
+    const feedbackKey = feedback ? `${feedback.type}:${feedback.message}` : null
+
+    if (!feedbackKey) {
+      previousFeedbackKeyRef.current = null
+      return
+    }
+
+    if (previousFeedbackKeyRef.current === feedbackKey) {
+      return
+    }
+
+    if (status === 'playing') {
+      emitSound(feedback.type === 'success' ? 'correct' : 'wrong')
+    }
+
+    previousFeedbackKeyRef.current = feedbackKey
+  }, [feedback, status])
+
+  function handleStartGame(modeKey) {
+    void unlockAudio()
+    beginGame(modeKey)
+  }
+
+  function handleAnswerSelection(value) {
+    void unlockAudio()
+    handleAnswer(value)
+  }
+
+  function handleRestartGame() {
+    void unlockAudio()
+    restartCurrentGame()
   }
 
   return (
@@ -69,7 +120,7 @@ function AppShell() {
             <span className="chip chip--accent">{currentMode.label}</span>
             <SoundToggle
               isEnabled={isSoundEnabled}
-              onToggle={handleToggleSound}
+              onToggle={toggleSound}
             />
             {!isIdle ? (
               <button
@@ -86,7 +137,7 @@ function AppShell() {
         <ModeSelector
           modes={modes}
           selectedModeId={modeId}
-          onSelect={startGame}
+          onSelect={handleStartGame}
         />
 
         <ScorePanel
@@ -113,8 +164,8 @@ function AppShell() {
           isAnswerLocked={isAnswerLocked}
           questionTimeLeft={questionTimeLeft}
           endReason={endReason}
-          onAnswer={handleAnswer}
-          onRestart={restartGame}
+          onAnswer={handleAnswerSelection}
+          onRestart={handleRestartGame}
           onLeave={leaveGame}
         />
       </div>
