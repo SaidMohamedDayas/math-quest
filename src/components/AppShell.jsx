@@ -5,9 +5,11 @@ import GameBoard from './GameBoard.jsx'
 import ModeSelector from './ModeSelector.jsx'
 import ScorePanel from './ScorePanel.jsx'
 import SoundToggle from './SoundToggle.jsx'
+import ThemeSelector from './ThemeSelector.jsx'
 import useGameEngine from '../hooks/useGameEngine.js'
 import useHighScore from '../hooks/useHighScore.js'
 import useSound from '../hooks/useSound.js'
+import useTheme from '../hooks/useTheme.js'
 
 const MotionHeader = motion.header
 
@@ -40,6 +42,7 @@ function AppShell() {
     isGameOver: status === 'game-over',
   })
   const { isSoundEnabled, toggleSound, unlockAudio, playSound } = useSound()
+  const { themeMode, effectiveTheme, setThemeMode } = useTheme()
   const previousStatusRef = useRef(status)
   const previousFeedbackKeyRef = useRef(null)
 
@@ -118,6 +121,11 @@ function AppShell() {
 
           <div className="app-shell__actions">
             <span className="chip chip--accent">{currentMode.label}</span>
+            <ThemeSelector
+              value={themeMode}
+              effectiveTheme={effectiveTheme}
+              onChange={setThemeMode}
+            />
             <SoundToggle
               isEnabled={isSoundEnabled}
               onToggle={toggleSound}
