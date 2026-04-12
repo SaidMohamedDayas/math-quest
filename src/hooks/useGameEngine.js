@@ -1,14 +1,12 @@
 import { useState } from 'react'
 import { gameModes } from '../data/gameModes.js'
 import { getModeById, getQuestionCountForMode } from '../utils/gameHelpers.js'
-import { generateQuestion } from '../utils/questionGenerator.js'
+import { buildQuestion } from '../utils/questionGenerator.js'
 
 const fallbackModeId = gameModes[0]?.id ?? 'classic'
 
-function getFreshQuestion(modeId, questionIndex) {
-  const mode = getModeById(gameModes, modeId)
-
-  return generateQuestion(mode, questionIndex)
+function getFreshQuestion(modeId, score) {
+  return buildQuestion(modeId, score)
 }
 
 function useGameEngine() {
@@ -30,7 +28,7 @@ function useGameEngine() {
     setQuestionIndex(0)
     setScore(0)
     setIsGameOver(false)
-    setQuestion(generateQuestion(resolvedMode, 0))
+    setQuestion(buildQuestion(resolvedMode.id, 0))
   }
 
   function selectMode(nextModeId) {
@@ -43,7 +41,7 @@ function useGameEngine() {
 
   function advanceRound() {
     const nextIndex = questionIndex + 1
-    const nextScore = score + currentMode.pointsPerRound
+    const nextScore = score + 10
 
     setScore(nextScore)
 
@@ -53,7 +51,7 @@ function useGameEngine() {
     }
 
     setQuestionIndex(nextIndex)
-    setQuestion(generateQuestion(currentMode, nextIndex))
+    setQuestion(buildQuestion(currentMode.id, nextScore))
   }
 
   function restartGame() {

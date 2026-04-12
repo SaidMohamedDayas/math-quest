@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from 'motion/react'
 import GameOverCard from './GameOverCard.jsx'
 import QuestionCard from './QuestionCard.jsx'
 
+const MotionDiv = motion.div
+
 function GameBoard({
   isGameOver,
   mode,
@@ -18,7 +20,7 @@ function GameBoard({
   return (
     <section className="game-board" aria-label="Plateau de jeu">
       <AnimatePresence mode="wait">
-        <motion.div
+        <MotionDiv
           key={activeKey}
           initial={{ opacity: 0, y: 22, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -41,7 +43,7 @@ function GameBoard({
               onAdvance={onAdvance}
             />
           )}
-        </motion.div>
+        </MotionDiv>
       </AnimatePresence>
     </section>
   )

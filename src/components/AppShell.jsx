@@ -8,6 +8,8 @@ import useGameEngine from '../hooks/useGameEngine.js'
 import useHighScore from '../hooks/useHighScore.js'
 import useSound from '../hooks/useSound.js'
 
+const MotionHeader = motion.header
+
 function AppShell() {
   const {
     currentMode,
@@ -32,7 +34,7 @@ function AppShell() {
       <AnimatedBackground />
 
       <div className="app-shell__content">
-        <motion.header
+        <MotionHeader
           className="panel app-shell__header"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +53,7 @@ function AppShell() {
             isEnabled={isSoundEnabled}
             onToggle={toggleSound}
           />
-        </motion.header>
+        </MotionHeader>
 
         <ModeSelector
           modes={modes}

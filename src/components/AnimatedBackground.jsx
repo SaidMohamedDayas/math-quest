@@ -1,5 +1,7 @@
 import { motion } from 'motion/react'
 
+const MotionSpan = motion.span
+
 const orbs = [
   {
     id: 'one',
@@ -49,7 +51,7 @@ function AnimatedBackground() {
   return (
     <div className="animated-background" aria-hidden="true">
       {orbs.map((orb) => (
-        <motion.span
+        <MotionSpan
           key={orb.id}
           className={orb.className}
           animate={orb.animate}
