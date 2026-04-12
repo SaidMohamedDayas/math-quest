@@ -1,4 +1,12 @@
-function GameOverCard({ mode, score, level, endReason, onRestart, onLeave }) {
+function GameOverCard({
+  mode,
+  score,
+  bestScore,
+  level,
+  endReason,
+  onRestart,
+  onLeave,
+}) {
   const title =
     endReason === 'global-time' ? 'Le chrono a gagne' : 'Tu n as plus de vies'
   const description =
@@ -20,6 +28,10 @@ function GameOverCard({ mode, score, level, endReason, onRestart, onLeave }) {
         <div className="game-over-card__stat">
           <span>Score final</span>
           <strong>{score}</strong>
+        </div>
+        <div className="game-over-card__stat">
+          <span>Meilleur score</span>
+          <strong>{bestScore}</strong>
         </div>
         <div className="game-over-card__stat">
           <span>Niveau atteint</span>

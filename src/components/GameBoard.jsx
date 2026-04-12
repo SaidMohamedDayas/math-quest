@@ -5,6 +5,7 @@ import QuestionCard from './QuestionCard.jsx'
 const MotionDiv = motion.div
 
 function GameBoard({
+  bestScore,
   endReason,
   feedback,
   isAnswerLocked,
@@ -38,6 +39,7 @@ function GameBoard({
             <GameOverCard
               mode={mode}
               score={score}
+              bestScore={bestScore}
               level={level}
               endReason={endReason}
               onRestart={onRestart}

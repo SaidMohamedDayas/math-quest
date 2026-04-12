@@ -6,13 +6,13 @@ import ModeSelector from './ModeSelector.jsx'
 import ScorePanel from './ScorePanel.jsx'
 import SoundToggle from './SoundToggle.jsx'
 import useGameEngine from '../hooks/useGameEngine.js'
+import useHighScore from '../hooks/useHighScore.js'
 
 const MotionHeader = motion.header
 
 function AppShell() {
   const {
     currentMode,
-    bestScore,
     endReason,
     feedback,
     globalTimeLeft,
@@ -33,6 +33,11 @@ function AppShell() {
     leaveGame,
     restartGame,
   } = useGameEngine()
+  const { highScore } = useHighScore({
+    modeId,
+    score,
+    isGameOver: status === 'game-over',
+  })
   const [isSoundEnabled, setIsSoundEnabled] = useState(true)
 
   function handleToggleSound() {
@@ -89,7 +94,7 @@ function AppShell() {
           score={score}
           lives={lives}
           level={level}
-          bestScore={bestScore}
+          bestScore={highScore}
           globalTimeLeft={globalTimeLeft}
           questionTimeLeft={questionTimeLeft}
         />
@@ -99,6 +104,7 @@ function AppShell() {
           mode={currentMode}
           question={question}
           score={score}
+          bestScore={highScore}
           lives={lives}
           level={level}
           questionNumber={questionNumber}
