@@ -44,17 +44,44 @@ function GameBoard({
               onLeave={onLeave}
             />
           ) : status === 'playing' && question ? (
-            <QuestionCard
-              mode={mode}
-              question={question}
-              questionNumber={questionNumber}
-              level={level}
-              feedback={feedback}
-              selectedAnswer={selectedAnswer}
-              isAnswerLocked={isAnswerLocked}
-              questionTimeLeft={questionTimeLeft}
-              onAnswer={onAnswer}
-            />
+            <div className="game-board__active">
+              <div className="panel game-board__overview">
+                <div className="game-board__headline">
+                  <p className="question-card__eyebrow">Round actif</p>
+                  <h2 className="game-board__title">{mode.label} challenge</h2>
+                  <p className="game-board__description">{mode.description}</p>
+                </div>
+
+                <div className="game-board__legend" aria-label="Contexte de la question">
+                  <div className="game-board__legend-item">
+                    <span className="game-board__legend-label">Question</span>
+                    <strong className="game-board__legend-value">{questionNumber}</strong>
+                  </div>
+                  <div className="game-board__legend-item">
+                    <span className="game-board__legend-label">Niveau</span>
+                    <strong className="game-board__legend-value">{level}</strong>
+                  </div>
+                  <div className="game-board__legend-item">
+                    <span className="game-board__legend-label">Phase</span>
+                    <strong className="game-board__legend-value">
+                      {isAnswerLocked ? 'Verrouillee' : 'Choix libre'}
+                    </strong>
+                  </div>
+                </div>
+              </div>
+
+              <QuestionCard
+                mode={mode}
+                question={question}
+                questionNumber={questionNumber}
+                level={level}
+                feedback={feedback}
+                selectedAnswer={selectedAnswer}
+                isAnswerLocked={isAnswerLocked}
+                questionTimeLeft={questionTimeLeft}
+                onAnswer={onAnswer}
+              />
+            </div>
           ) : (
             <article className="panel game-board__empty">
               <p className="question-card__eyebrow">Ready</p>

@@ -448,11 +448,69 @@ h2 {
   min-height: 20rem;
 }
 
+.game-board__active {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+.game-board__overview,
 .game-board__empty {
   padding: clamp(1.25rem, 3vw, 2rem);
   border-radius: var(--radius-lg);
   display: grid;
   gap: 1.25rem;
+}
+
+.game-board__overview {
+  align-content: space-between;
+  background:
+    radial-gradient(circle at top left, rgba(103, 232, 249, 0.08), transparent 35%),
+    linear-gradient(180deg, rgba(12, 24, 43, 0.92), rgba(8, 18, 32, 0.82));
+}
+
+.game-board__headline {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.game-board__title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.game-board__description {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.game-board__legend {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.game-board__legend-item {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(133, 173, 255, 0.12);
+}
+
+.game-board__legend-label {
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.game-board__legend-value {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1;
 }
 
 .question-card,
@@ -490,12 +548,17 @@ h2 {
 
 .question-card__body {
   display: grid;
-  gap: 0.85rem;
+  gap: 1rem;
+}
+
+.question-card__supporting {
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .question-card__options {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -508,24 +571,33 @@ h2 {
 .question-option {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 0.95rem 1rem;
-  background: rgba(255, 255, 255, 0.04);
+  padding: 1rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)),
+    rgba(255, 255, 255, 0.03);
   color: var(--text);
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+  min-height: 5.5rem;
   transition:
     transform 0.2s ease,
     border-color 0.2s ease,
-    background-color 0.2s ease;
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .question-option:hover,
 .question-option:focus-visible {
   transform: translateY(-2px);
   border-color: rgba(103, 232, 249, 0.35);
+  box-shadow: 0 14px 30px rgba(2, 10, 22, 0.18);
 }
 
 .question-option:disabled {
   cursor: default;
+  box-shadow: none;
 }
 
 .question-option.is-selected {
@@ -543,18 +615,63 @@ h2 {
   background: rgba(248, 113, 113, 0.12);
 }
 
+.question-option__index {
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--accent-cool);
+  font-weight: 800;
+}
+
+.question-option__content {
+  min-width: 0;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.question-option__value {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.question-option__state {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.question-option.is-correct .question-option__state {
+  color: #7ef0a7;
+}
+
+.question-option.is-wrong .question-option__state {
+  color: #ffb4b4;
+}
+
 .question-card__feedback {
   color: var(--muted);
   min-height: 1.5rem;
+  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(133, 173, 255, 0.1);
 }
 
 .question-card__feedback.is-success {
   color: #7ef0a7;
+  border-color: rgba(74, 222, 128, 0.18);
+  background: rgba(74, 222, 128, 0.08);
 }
 
 .question-card__feedback.is-error,
 .question-card__feedback.is-warning {
   color: #ffd28a;
+  border-color: rgba(255, 184, 77, 0.18);
+  background: rgba(255, 184, 77, 0.08);
 }
 
 .action-button {
@@ -662,6 +779,18 @@ h2 {
   .mode-selector__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .game-board__active {
+    grid-template-columns: 1fr;
+  }
+
+  .game-board__overview {
+    gap: 1rem;
+  }
+
+  .game-board__legend {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 560px) {
@@ -690,6 +819,18 @@ h2 {
   .mode-selector__card-top,
   .mode-selector__stats {
     align-items: flex-start;
+  }
+
+  .game-board__legend {
+    grid-template-columns: 1fr;
+  }
+
+  .question-card__options {
+    grid-template-columns: 1fr;
+  }
+
+  .question-option {
+    min-height: 4.8rem;
   }
 
   .action-button,
