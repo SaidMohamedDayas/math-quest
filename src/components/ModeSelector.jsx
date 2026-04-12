@@ -110,6 +110,7 @@ function ModeSelector({ modes, selectedModeId, onSelect }) {
               type="button"
               className={`mode-selector__card${isActive ? ' is-active' : ''}`}
               aria-pressed={isActive}
+              aria-label={`Lancer le mode ${mode.label}, ${mode.initialLives} vies, ${buildTimingLabel(mode)}`}
               variants={shouldReduceMotion ? undefined : cardVariants}
               transition={
                 shouldReduceMotion

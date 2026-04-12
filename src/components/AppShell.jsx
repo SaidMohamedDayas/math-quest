@@ -34,7 +34,7 @@ function AppShell() {
     leaveGame,
     restartGame: restartCurrentGame,
   } = useGameEngine()
-  const { highScore } = useHighScore({
+  const { highScore, isNewHighScore } = useHighScore({
     modeId,
     score,
     isGameOver: status === 'game-over',
@@ -96,7 +96,7 @@ function AppShell() {
   }
 
   return (
-    <main className="app-shell">
+    <main className="app-shell" aria-label="Application Math Quest">
       <AnimatedBackground />
 
       <div className="app-shell__content">
@@ -108,11 +108,11 @@ function AppShell() {
         >
           <div className="app-shell__intro">
             <p className="eyebrow">Math Quest</p>
-            <h1>Math puzzle game scaffold</h1>
+            <h1>Math Quest</h1>
             <p className="app-shell__lede">
               {isIdle
-                ? 'Choisis un mode pour demarrer une partie. Toute la logique de jeu est centralisee dans le hook.'
-                : `Mode ${currentMode.label} en cours. Les timers, vies, feedbacks et transitions sont geres par le moteur.`}
+                ? 'Choisis un mode pour lancer une partie claire, rapide et lisible. Chaque mode change le rythme, les vies et le chrono.'
+                : `Mode ${currentMode.label} en cours. Reponds, surveille tes vies et garde un oeil sur les timers pour aller chercher un meilleur score.`}
             </p>
           </div>
 
@@ -126,6 +126,7 @@ function AppShell() {
               <button
                 type="button"
                 className="action-button action-button--ghost"
+                aria-label={`Quitter la partie en cours du mode ${currentMode.label}`}
                 onClick={leaveGame}
               >
                 Quitter
@@ -156,6 +157,7 @@ function AppShell() {
           question={question}
           score={score}
           bestScore={highScore}
+          isNewHighScore={isNewHighScore}
           lives={lives}
           level={level}
           questionNumber={questionNumber}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useReducer } from 'react'
 import { buildHighScoreKey } from '../utils/gameHelpers.js'
 
 function normalizeScore(value) {
@@ -38,34 +38,93 @@ function writeStoredHighScore(storageKey, score) {
   }
 }
 
+function createInitialState(storageKey) {
+  return {
+    storageKey,
+    highScore: readStoredHighScore(storageKey),
+    isNewHighScore: false,
+  }
+}
+
+function highScoreReducer(state, action) {
+  if (action.type === 'SYNC_MODE') {
+    if (state.storageKey === action.storageKey) {
+      return state
+    }
+
+    return {
+      storageKey: action.storageKey,
+      highScore: action.highScore,
+      isNewHighScore: false,
+    }
+  }
+
+  if (action.type === 'REGISTER_NEW_HIGH_SCORE') {
+    if (action.score <= state.highScore && !state.isNewHighScore) {
+      return state
+    }
+
+    return {
+      ...state,
+      highScore: Math.max(state.highScore, action.score),
+      isNewHighScore: true,
+    }
+  }
+
+  if (action.type === 'CLEAR_NEW_HIGH_SCORE') {
+    if (!state.isNewHighScore) {
+      return state
+    }
+
+    return {
+      ...state,
+      isNewHighScore: false,
+    }
+  }
+
+  return state
+}
+
 function useHighScore({ modeId, score = 0, isGameOver = false }) {
   const storageKey = buildHighScoreKey(modeId)
-  const [highScore, setHighScore] = useState(() =>
-    readStoredHighScore(storageKey),
+  const [state, dispatch] = useReducer(
+    highScoreReducer,
+    storageKey,
+    createInitialState,
   )
   const normalizedScore = normalizeScore(score)
-  const resolvedHighScore = isGameOver
-    ? Math.max(highScore, normalizedScore)
-    : highScore
+  const hasPendingNewHighScore =
+    isGameOver && normalizedScore > state.highScore
 
   useEffect(() => {
-    setHighScore(readStoredHighScore(storageKey))
+    dispatch({
+      type: 'SYNC_MODE',
+      storageKey,
+      highScore: readStoredHighScore(storageKey),
+    })
   }, [storageKey])
 
   useEffect(() => {
     if (!isGameOver) {
-      return
+      dispatch({ type: 'CLEAR_NEW_HIGH_SCORE' })
     }
+  }, [isGameOver])
 
-    if (normalizedScore <= highScore) {
+  useEffect(() => {
+    if (!hasPendingNewHighScore) {
       return
     }
 
     writeStoredHighScore(storageKey, normalizedScore)
-    setHighScore(normalizedScore)
-  }, [highScore, isGameOver, normalizedScore, storageKey])
+    dispatch({ type: 'REGISTER_NEW_HIGH_SCORE', score: normalizedScore })
+  }, [hasPendingNewHighScore, normalizedScore, storageKey])
 
-  return { highScore: resolvedHighScore }
+  return {
+    highScore: isGameOver
+      ? Math.max(state.highScore, normalizedScore)
+      : state.highScore,
+    isNewHighScore: state.isNewHighScore || hasPendingNewHighScore,
+  }
 }
 
 export default useHighScore

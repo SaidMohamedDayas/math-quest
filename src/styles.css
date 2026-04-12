@@ -470,6 +470,12 @@ h2 {
     linear-gradient(180deg, rgba(12, 24, 43, 0.92), rgba(8, 18, 32, 0.82));
 }
 
+.game-board__empty {
+  background:
+    radial-gradient(circle at top right, rgba(255, 184, 77, 0.08), transparent 28%),
+    linear-gradient(180deg, rgba(12, 24, 43, 0.92), rgba(8, 18, 32, 0.82));
+}
+
 .game-board__headline {
   display: grid;
   gap: 0.7rem;
@@ -511,6 +517,15 @@ h2 {
   font-family: var(--font-display);
   font-size: 1.2rem;
   line-height: 1;
+}
+
+.game-board__empty-note {
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  color: var(--muted);
+  line-height: 1.6;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(133, 173, 255, 0.12);
 }
 
 .question-card,
@@ -592,6 +607,11 @@ h2 {
 .question-option:focus-visible {
   border-color: rgba(103, 232, 249, 0.35);
   box-shadow: 0 14px 30px rgba(2, 10, 22, 0.18);
+}
+
+.question-option:focus-visible {
+  outline: 2px solid var(--accent-cool);
+  outline-offset: 3px;
 }
 
 .question-option:disabled {
@@ -691,11 +711,49 @@ h2 {
   box-shadow: none;
 }
 
+.game-over-card__hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.game-over-card__intro {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 40rem;
+}
+
 .game-over-card__title {
   font-size: clamp(2rem, 5vw, 3.2rem);
   line-height: 0.95;
   letter-spacing: -0.05em;
   margin-top: 0.55rem;
+}
+
+.game-over-card__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.game-over-card__chip-success {
+  color: #7ef0a7;
+  background: rgba(74, 222, 128, 0.12);
+}
+
+.game-over-card__summary {
+  padding: 0.95rem 1rem;
+  border-radius: 18px;
+  border: 1px solid rgba(133, 173, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.game-over-card__summary-text {
+  color: var(--muted);
+  line-height: 1.6;
 }
 
 .game-over-card__stats {
@@ -775,6 +833,10 @@ h2 {
     align-items: stretch;
   }
 
+  .app-shell__actions {
+    justify-content: flex-start;
+  }
+
   .mode-selector__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -811,6 +873,11 @@ h2 {
     align-items: flex-start;
   }
 
+  .game-over-card__hero,
+  .app-shell__actions {
+    align-items: stretch;
+  }
+
   .mode-selector__grid {
     grid-template-columns: 1fr;
   }
@@ -837,5 +904,10 @@ h2 {
   .sound-toggle {
     width: 100%;
     justify-content: center;
+  }
+
+  .score-panel__item,
+  .game-over-card__stat {
+    min-height: auto;
   }
 }

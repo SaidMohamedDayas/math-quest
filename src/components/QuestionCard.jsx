@@ -52,7 +52,7 @@ function getOptionState({ option, answer, selectedAnswer, isAnswerLocked }) {
 
 function getOptionStateLabel(optionState, isAnswerLocked) {
   if (!isAnswerLocked) {
-    return 'Tap to answer'
+    return 'Choisir cette reponse'
   }
 
   if (optionState === 'correct') {
@@ -64,6 +64,27 @@ function getOptionStateLabel(optionState, isAnswerLocked) {
   }
 
   return 'Option'
+}
+
+function getOptionAriaLabel({
+  optionLabel,
+  option,
+  optionState,
+  isAnswerLocked,
+}) {
+  if (!isAnswerLocked) {
+    return `Reponse ${optionLabel}, ${option}. Appuyer pour choisir cette reponse.`
+  }
+
+  if (optionState === 'correct') {
+    return `Reponse ${optionLabel}, ${option}. Bonne reponse.`
+  }
+
+  if (optionState === 'wrong') {
+    return `Reponse ${optionLabel}, ${option}. Reponse selectionnee, incorrecte.`
+  }
+
+  return `Reponse ${optionLabel}, ${option}. Option non selectionnee.`
 }
 
 function QuestionCard({
@@ -78,10 +99,15 @@ function QuestionCard({
   onAnswer,
 }) {
   const shouldReduceMotion = useReducedMotion()
+  const promptId = `${question.id}-prompt`
+  const helpId = `${question.id}-help`
+  const feedbackId = `${question.id}-feedback`
 
   return (
     <MotionArticle
       className="panel question-card"
+      aria-labelledby={promptId}
+      aria-describedby={`${helpId} ${feedbackId}`}
       initial={shouldReduceMotion ? false : { opacity: 0, x: 18 }}
       animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
       transition={
@@ -98,6 +124,7 @@ function QuestionCard({
       <div className="question-card__body">
         <p className="question-card__eyebrow">Niveau {level}</p>
         <MotionP
+          id={promptId}
           className="question-card__prompt"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
           animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -110,6 +137,7 @@ function QuestionCard({
           {question.text}
         </MotionP>
         <MotionP
+          id={helpId}
           className="question-card__supporting"
           initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
           animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -121,7 +149,7 @@ function QuestionCard({
         >
           {isAnswerLocked
             ? 'Resultat affiche. La prochaine question arrive automatiquement.'
-            : 'Choisis la reponse la plus juste parmi les quatre propositions.'}
+            : 'Choisis la bonne reponse parmi les quatre propositions. Une seule option est correcte.'}
         </MotionP>
         <MotionDiv
           className="question-card__options"
@@ -163,7 +191,15 @@ function QuestionCard({
                   .filter(Boolean)
                   .join(' ')}
                 disabled={isAnswerLocked}
+                aria-label={getOptionAriaLabel({
+                  optionLabel: optionLabels[index] ?? index + 1,
+                  option,
+                  optionState,
+                  isAnswerLocked,
+                })}
                 aria-disabled={isAnswerLocked}
+                aria-pressed={selectedAnswer === option}
+                aria-describedby={feedback ? feedbackId : helpId}
                 onClick={() => onAnswer(option)}
               >
                 <span className="question-option__index">
@@ -183,6 +219,7 @@ function QuestionCard({
         <AnimatePresence mode="wait" initial={false}>
           <MotionP
             key={feedback?.message ?? 'question-idle'}
+            id={feedbackId}
             role="status"
             aria-live="polite"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}

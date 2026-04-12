@@ -63,6 +63,7 @@ function ScorePanel({
                   }
             }
             className={`panel score-panel__item${index === 1 ? ' score-panel__item--accent' : ''}`}
+            aria-label={`${stat.label}: ${stat.value}`}
           >
             <p className="score-panel__label">{stat.label}</p>
             <p className="score-panel__value">{stat.value}</p>

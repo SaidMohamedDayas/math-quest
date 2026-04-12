@@ -9,6 +9,7 @@ function GameBoard({
   endReason,
   feedback,
   isAnswerLocked,
+  isNewHighScore,
   lives,
   level,
   mode,
@@ -53,6 +54,7 @@ function GameBoard({
               mode={mode}
               score={score}
               bestScore={bestScore}
+              isNewHighScore={isNewHighScore}
               level={level}
               endReason={endReason}
               onRestart={onRestart}
@@ -119,15 +121,27 @@ function GameBoard({
               />
             </MotionDiv>
           ) : (
-            <article className="panel game-board__empty">
-              <p className="question-card__eyebrow">Ready</p>
-              <h2 className="game-over-card__title">Selectionne un mode pour jouer</h2>
+            <article
+              className="panel game-board__empty"
+              aria-labelledby="game-board-empty-title"
+            >
+              <p className="question-card__eyebrow">Pret a jouer</p>
+              <h2 id="game-board-empty-title" className="game-over-card__title">
+                Selectionne un mode pour commencer
+              </h2>
               <p className="game-over-card__description">
-                Clique sur un mode ci-dessus pour lancer une partie. Le score,
-                les vies, le niveau et les timers seront ensuite geres
-                automatiquement.
+                Chaque mode ajuste les vies, le rythme et le chrono. Sur mobile
+                comme sur desktop, un simple appui sur une carte demarre la
+                session.
               </p>
-              <div className="game-over-card__stats">
+              <div className="game-board__empty-note">
+                Le meilleur score est suivi pour chaque mode afin que tu voies
+                rapidement ta progression.
+              </div>
+              <div
+                className="game-over-card__stats"
+                aria-label="Contexte du mode preselectionne"
+              >
                 <div className="game-over-card__stat">
                   <span>Mode preselectionne</span>
                   <strong>{mode.label}</strong>
@@ -135,6 +149,10 @@ function GameBoard({
                 <div className="game-over-card__stat">
                   <span>Vies de depart</span>
                   <strong>{lives}</strong>
+                </div>
+                <div className="game-over-card__stat">
+                  <span>Statut</span>
+                  <strong>En attente</strong>
                 </div>
               </div>
             </article>
