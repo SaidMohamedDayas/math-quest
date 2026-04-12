@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import GameOverCard from './GameOverCard.jsx'
 import QuestionCard from './QuestionCard.jsx'
 
@@ -22,6 +22,7 @@ function GameBoard({
   status,
   onRestart,
 }) {
+  const shouldReduceMotion = useReducedMotion()
   const activeKey =
     status === 'playing' && question ? question.id : status
 
@@ -30,10 +31,22 @@ function GameBoard({
       <AnimatePresence mode="wait">
         <MotionDiv
           key={activeKey}
-          initial={{ opacity: 0, y: 22, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -14, scale: 0.98 }}
-          transition={{ duration: 0.3, ease: 'easeOut' }}
+          initial={
+            shouldReduceMotion
+              ? false
+              : { opacity: 0, y: 22, scale: 0.985 }
+          }
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+          exit={
+            shouldReduceMotion
+              ? undefined
+              : { opacity: 0, y: -14, scale: 0.985 }
+          }
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+          }
         >
           {status === 'game-over' ? (
             <GameOverCard
@@ -46,8 +59,29 @@ function GameBoard({
               onLeave={onLeave}
             />
           ) : status === 'playing' && question ? (
-            <div className="game-board__active">
-              <div className="panel game-board__overview">
+            <MotionDiv
+              className="game-board__active"
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={shouldReduceMotion ? undefined : { opacity: 1 }}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : {
+                      duration: 0.28,
+                      staggerChildren: 0.06,
+                    }
+              }
+            >
+              <MotionDiv
+                className="panel game-board__overview"
+                initial={shouldReduceMotion ? false : { opacity: 0, x: -16 }}
+                animate={shouldReduceMotion ? undefined : { opacity: 1, x: 0 }}
+                transition={
+                  shouldReduceMotion
+                    ? undefined
+                    : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
+                }
+              >
                 <div className="game-board__headline">
                   <p className="question-card__eyebrow">Round actif</p>
                   <h2 className="game-board__title">{mode.label} challenge</h2>
@@ -70,7 +104,7 @@ function GameBoard({
                     </strong>
                   </div>
                 </div>
-              </div>
+              </MotionDiv>
 
               <QuestionCard
                 mode={mode}
@@ -83,7 +117,7 @@ function GameBoard({
                 questionTimeLeft={questionTimeLeft}
                 onAnswer={onAnswer}
               />
-            </div>
+            </MotionDiv>
           ) : (
             <article className="panel game-board__empty">
               <p className="question-card__eyebrow">Ready</p>

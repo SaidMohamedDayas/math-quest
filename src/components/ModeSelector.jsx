@@ -1,6 +1,32 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 
+const MotionDiv = motion.div
 const MotionButton = motion.button
+
+const gridVariants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.06,
+      delayChildren: 0.04,
+    },
+  },
+}
+
+const cardVariants = {
+  hidden: {
+    opacity: 0,
+    y: 18,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.35,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+}
 
 function ModeIcon({ icon }) {
   if (icon === 'clock') {
@@ -59,6 +85,8 @@ function buildModeTags(mode) {
 }
 
 function ModeSelector({ modes, selectedModeId, onSelect }) {
+  const shouldReduceMotion = useReducedMotion()
+
   return (
     <section className="panel mode-selector" aria-labelledby="mode-selector-title">
       <div className="section-heading">
@@ -66,7 +94,12 @@ function ModeSelector({ modes, selectedModeId, onSelect }) {
         <h2 id="mode-selector-title">Choisis une base de jeu</h2>
       </div>
 
-      <div className="mode-selector__grid">
+      <MotionDiv
+        className="mode-selector__grid"
+        initial={shouldReduceMotion ? false : 'hidden'}
+        animate={shouldReduceMotion ? undefined : 'visible'}
+        variants={shouldReduceMotion ? undefined : gridVariants}
+      >
         {modes.map((mode, index) => {
           const isActive = mode.id === selectedModeId
           const tags = buildModeTags(mode)
@@ -77,9 +110,13 @@ function ModeSelector({ modes, selectedModeId, onSelect }) {
               type="button"
               className={`mode-selector__card${isActive ? ' is-active' : ''}`}
               aria-pressed={isActive}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: index * 0.05, ease: 'easeOut' }}
+              variants={shouldReduceMotion ? undefined : cardVariants}
+              transition={
+                shouldReduceMotion
+                  ? undefined
+                  : { duration: 0.35, delay: index * 0.01, ease: [0.22, 1, 0.36, 1] }
+              }
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
               onClick={() => onSelect(mode.id)}
             >
               <div className="mode-selector__card-top">
@@ -119,7 +156,7 @@ function ModeSelector({ modes, selectedModeId, onSelect }) {
             </MotionButton>
           )
         })}
-      </div>
+      </MotionDiv>
     </section>
   )
 }

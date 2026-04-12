@@ -1,3 +1,8 @@
+import { motion, useReducedMotion } from 'motion/react'
+
+const MotionArticle = motion.article
+const MotionDiv = motion.div
+
 function GameOverCard({
   mode,
   score,
@@ -7,6 +12,7 @@ function GameOverCard({
   onRestart,
   onLeave,
 }) {
+  const shouldReduceMotion = useReducedMotion()
   const title =
     endReason === 'global-time' ? 'Le chrono a gagne' : 'Tu n as plus de vies'
   const description =
@@ -15,7 +21,25 @@ function GameOverCard({
       : 'Toutes les vies ont ete consommees sur cette session.'
 
   return (
-    <article className="panel game-over-card">
+    <MotionArticle
+      className="panel game-over-card"
+      initial={
+        shouldReduceMotion
+          ? false
+          : { opacity: 0, y: 24, scale: 0.985 }
+      }
+      animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+      exit={
+        shouldReduceMotion
+          ? undefined
+          : { opacity: 0, y: -18, scale: 0.985 }
+      }
+      transition={
+        shouldReduceMotion
+          ? undefined
+          : { duration: 0.34, ease: [0.22, 1, 0.36, 1] }
+      }
+    >
       <div>
         <p className="question-card__eyebrow">Session terminee</p>
         <h2 className="game-over-card__title">{title}</h2>
@@ -25,21 +49,57 @@ function GameOverCard({
       </div>
 
       <div className="game-over-card__stats">
-        <div className="game-over-card__stat">
+        <MotionDiv
+          className="game-over-card__stat"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.26, delay: 0.06, ease: [0.22, 1, 0.36, 1] }
+          }
+        >
           <span>Score final</span>
           <strong>{score}</strong>
-        </div>
-        <div className="game-over-card__stat">
+        </MotionDiv>
+        <MotionDiv
+          className="game-over-card__stat"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.26, delay: 0.1, ease: [0.22, 1, 0.36, 1] }
+          }
+        >
           <span>Meilleur score</span>
           <strong>{bestScore}</strong>
-        </div>
-        <div className="game-over-card__stat">
+        </MotionDiv>
+        <MotionDiv
+          className="game-over-card__stat"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+          animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+          transition={
+            shouldReduceMotion
+              ? undefined
+              : { duration: 0.26, delay: 0.14, ease: [0.22, 1, 0.36, 1] }
+          }
+        >
           <span>Niveau atteint</span>
           <strong>{level}</strong>
-        </div>
+        </MotionDiv>
       </div>
 
-      <div className="game-over-card__actions">
+      <MotionDiv
+        className="game-over-card__actions"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+        animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+        transition={
+          shouldReduceMotion
+            ? undefined
+            : { duration: 0.26, delay: 0.18, ease: [0.22, 1, 0.36, 1] }
+        }
+      >
         <button type="button" className="action-button" onClick={onRestart}>
           Relancer une partie
         </button>
@@ -50,8 +110,8 @@ function GameOverCard({
         >
           Retour aux modes
         </button>
-      </div>
-    </article>
+      </MotionDiv>
+    </MotionArticle>
   )
 }
 
